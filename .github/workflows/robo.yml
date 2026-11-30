@@ -1,1 +1,84 @@
+name: Robô de preços
 
+on:
+  schedule:
+    - cron: "17 */3 * * *"  # a cada 3 horas
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "rodar = conferir preços | diagnostico = testar as lojas"
+        type: choice
+        options: [rodar, diagnostico]
+        default: rodar
+  push:
+    branches: [main]
+    paths: ["robo.zip"]  # subiu pacote novo: testa as lojas
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robo-precos
+  cancel-in-progress: false
+
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DIAGNOSTICO: ${{ github.event_name == 'push' || inputs.modo == 'diagnostico' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abrir o pacote do robô
+        run: |
+          unzip -oq robo.zip -d .
+          pip install -q -r requirements.txt
+
+      - name: Testar as lojas
+        if: env.DIAGNOSTICO == 'true'
+        run: python -m monitor.diagnostico
+
+      - name: Publicar páginas no ramo "diagnostico"
+        if: env.DIAGNOSTICO == 'true'
+        run: |
+          git config user.name "robo-precos"
+          git config user.email "robo-precos@users.noreply.github.com"
+          git checkout -q --orphan diagnostico-tmp
+          git rm -rq --cached . > /dev/null
+          git add -f diagnostico
+          git commit -q -m "Diagnóstico $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf origin diagnostico-tmp:diagnostico
+
+      - name: Conferir preços
+        if: env.DIAGNOSTICO != 'true'
+        env:
+          PLANILHA_URL: ${{ secrets.PLANILHA_URL }}
+          CALLMEBOT_TELEFONE: ${{ secrets.CALLMEBOT_TELEFONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          GREENAPI_ID: ${{ secrets.GREENAPI_ID }}
+          GREENAPI_TOKEN: ${{ secrets.GREENAPI_TOKEN }}
+          GREENAPI_DESTINO: ${{ secrets.GREENAPI_DESTINO }}
+          GREENAPI_URL: ${{ secrets.GREENAPI_URL }}
+          GMAIL_USUARIO: ${{ secrets.GMAIL_USUARIO }}
+          GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
+          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+        run: python -m monitor.main
+
+      - name: Guardar histórico
+        if: always() && env.DIAGNOSTICO != 'true'
+        run: |
+          git config user.name "robo-precos"
+          git config user.email "robo-precos@users.noreply.github.com"
+          git add -f dados/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Histórico de preços $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 5
+          done
+          exit 1
