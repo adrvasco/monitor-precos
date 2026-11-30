@@ -57,7 +57,17 @@ jobs:
       - name: Conferir preços
         if: env.DIAGNOSTICO != 'true'
         env:
-          SEGREDOS: ${{ toJSON(secrets) }}  # todos os segredos; segredo novo não exige mexer aqui
+          GMAIL_USUARIO: ${{ secrets.GMAIL_USUARIO }}
+          GMAIL_SENHA_APP: ${{ secrets.GMAIL_SENHA_APP }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+          PLANILHA_URL: ${{ secrets.PLANILHA_URL }}
+          CALLMEBOT_TELEFONE: ${{ secrets.CALLMEBOT_TELEFONE }}
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          GREENAPI_ID: ${{ secrets.GREENAPI_ID }}
+          GREENAPI_TOKEN: ${{ secrets.GREENAPI_TOKEN }}
+          GREENAPI_DESTINO: ${{ secrets.GREENAPI_DESTINO }}
+          GREENAPI_URL: ${{ secrets.GREENAPI_URL }}
         run: python -m monitor.main
 
       - name: Guardar histórico
@@ -73,4 +83,3 @@ jobs:
             sleep 5
           done
           exit 1
-          
