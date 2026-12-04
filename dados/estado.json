@@ -51,17 +51,19 @@
  "lojas": {
   "amazon": {
    "avisado": false,
-   "falhas_seguidas": 0,
+   "desde": "2026-12-04T05:45:05-03:00",
+   "falhas_seguidas": 1,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-03T12:08:44-03:00",
-   "ultimo_ok": "2026-12-03T12:08:44-03:00"
+   "ultima_tentativa": "2026-12-04T05:45:05-03:00",
+   "ultimo_ok": "2026-12-03T12:08:44-03:00",
+   "ultimo_status": "bloqueado"
   },
   "kabum": {
    "avisado": false,
    "falhas_seguidas": 0,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-03T12:08:44-03:00",
-   "ultimo_ok": "2026-12-03T12:08:44-03:00"
+   "ultima_tentativa": "2026-12-04T05:45:05-03:00",
+   "ultimo_ok": "2026-12-04T05:45:05-03:00"
   }
  },
  "ultimo_resumo": null
