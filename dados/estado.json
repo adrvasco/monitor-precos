@@ -3,16 +3,16 @@
  "buscas": {
   "notebook-acer-aspire-5-ryzen-5-5500u-16gb-512gb-win-11": {
    "amazon": "2026-11-30T20:50:21-03:00",
-   "kabum": "2026-12-05T17:42:13-03:00"
+   "kabum": "2026-12-06T23:40:05-03:00"
   },
   "notebook-lenovo-ideapad-slim-3-i5-13420h-16gb-512gb-win-11": {
-   "amazon": "2026-12-05T17:42:13-03:00"
+   "amazon": "2026-12-06T23:40:05-03:00"
   },
   "notebook-samsung-galaxy-book4-i5-1335u-16gb-512gb-win-11": {
-   "amazon": "2026-12-05T17:42:13-03:00"
+   "amazon": "2026-12-06T23:40:05-03:00"
   },
   "robo-aspirador-xiaomi-h40-com-base-de-autoesvaziamento-127v": {
-   "kabum": "2026-12-05T17:42:13-03:00"
+   "kabum": "2026-12-06T23:40:05-03:00"
   }
  },
  "descobertos": {
@@ -53,16 +53,16 @@
    "avisado": false,
    "falhas_seguidas": 0,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-06T17:41:33-03:00",
-   "ultimo_ok": "2026-12-06T17:41:33-03:00",
+   "ultima_tentativa": "2026-12-06T23:40:05-03:00",
+   "ultimo_ok": "2026-12-06T23:40:05-03:00",
    "ultimo_status": "bloqueado"
   },
   "kabum": {
    "avisado": false,
    "falhas_seguidas": 0,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-06T17:41:33-03:00",
-   "ultimo_ok": "2026-12-06T17:41:33-03:00"
+   "ultima_tentativa": "2026-12-06T23:40:05-03:00",
+   "ultimo_ok": "2026-12-06T23:40:05-03:00"
   }
  },
  "ultimo_resumo": null
