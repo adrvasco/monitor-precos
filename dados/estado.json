@@ -53,16 +53,16 @@
    "avisado": false,
    "falhas_seguidas": 0,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-09T02:54:43-03:00",
-   "ultimo_ok": "2026-12-09T02:54:43-03:00",
+   "ultima_tentativa": "2026-12-09T18:19:48-03:00",
+   "ultimo_ok": "2026-12-09T18:19:48-03:00",
    "ultimo_status": "bloqueado"
   },
   "kabum": {
    "avisado": false,
    "falhas_seguidas": 0,
    "metodo": "simples",
-   "ultima_tentativa": "2026-12-09T02:54:43-03:00",
-   "ultimo_ok": "2026-12-09T02:54:43-03:00"
+   "ultima_tentativa": "2026-12-09T18:19:48-03:00",
+   "ultimo_ok": "2026-12-09T18:19:48-03:00"
   }
  },
  "ultimo_resumo": "2026-12-07T10:48:08-03:00"
